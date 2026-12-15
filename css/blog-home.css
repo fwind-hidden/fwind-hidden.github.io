@@ -1,0 +1,213 @@
+/* 首页：整宽大图、标题压图、四类胶囊元信息（配色跟随站点深色主题） */
+
+#recent-posts .recent-post-item {
+  display: block !important;
+  height: auto !important;
+  margin-bottom: 32px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+#recent-posts .recent-post-item:hover {
+  box-shadow: none !important;
+}
+
+#recent-posts .recent-post-item .post_cover {
+  position: relative;
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 2.2 / 1;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--card-bg);
+  box-shadow: var(--card-box-shadow);
+  isolation: isolate;
+}
+
+#recent-posts .recent-post-item .post_cover > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#recent-posts .recent-post-item .post_cover .post-bg {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+#recent-posts .recent-post-item .post_cover::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 36%, rgba(0, 0, 0, 0.28) 58%, rgba(0, 0, 0, 0.78) 100%);
+}
+
+#recent-posts .recent-post-item > .recent-post-info {
+  position: relative;
+  width: 100% !important;
+  padding: 14px 4px 0 !important;
+  margin: 0;
+  background: transparent !important;
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .article-title {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: calc(100% + 18px);
+  z-index: 3;
+  margin: 0 !important;
+  color: #fff !important;
+  font-size: clamp(1.55rem, 2.3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.32;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 2;
+  transition: opacity 0.2s ease;
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .article-title:hover {
+  color: #fff !important;
+  opacity: 0.86;
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .content {
+  display: none !important;
+}
+
+/* 封面被显式关闭时的兜底（不显示封面图时保持文字卡片可读） */
+#recent-posts .recent-post-item > .recent-post-info.no-cover {
+  padding: 24px 24px 18px !important;
+  background: var(--card-bg) !important;
+  border-radius: 18px;
+  box-shadow: var(--card-box-shadow);
+}
+
+#recent-posts .recent-post-item > .recent-post-info.no-cover > .article-title {
+  position: static;
+  margin: 0 0 8px !important;
+  color: var(--text-highlight-color) !important;
+  font-size: 1.55em;
+  text-shadow: none;
+}
+
+/* 元信息胶囊 */
+#recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap.bmp-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin: 0 !important;
+  color: var(--card-meta);
+  font-size: 0.875em;
+  --bmp-date-color: #1c7fbf;
+  --bmp-date-bg: rgba(73, 177, 245, 0.12);
+  --bmp-cat-color: #6b4bc1;
+  --bmp-cat-bg: rgba(111, 66, 193, 0.1);
+  --bmp-words-color: #087f7a;
+  --bmp-words-bg: rgba(0, 196, 182, 0.12);
+  --bmp-time-color: #b33b6d;
+  --bmp-time-bg: rgba(221, 60, 140, 0.1);
+}
+
+[data-theme='dark'] #recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap.bmp-card-meta {
+  --bmp-date-color: #7cc4f5;
+  --bmp-date-bg: rgba(73, 177, 245, 0.16);
+  --bmp-cat-color: #b8a4ff;
+  --bmp-cat-bg: rgba(155, 125, 255, 0.16);
+  --bmp-words-color: #6fd8d0;
+  --bmp-words-bg: rgba(0, 196, 182, 0.14);
+  --bmp-time-color: #ff9fc3;
+  --bmp-time-bg: rgba(221, 60, 140, 0.16);
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap.bmp-card-meta > .bmp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: inherit;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap.bmp-card-meta > .bmp-pill > i {
+  margin: 0;
+  font-size: 0.95em;
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap.bmp-card-meta > .bmp-pill--date {
+  color: var(--bmp-date-color);
+  background: var(--bmp-date-bg);
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap.bmp-card-meta > .bmp-pill--category {
+  color: var(--bmp-cat-color);
+  background: var(--bmp-cat-bg);
+  text-decoration: none;
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap.bmp-card-meta > a.bmp-pill--category:hover {
+  color: var(--bmp-cat-color);
+  background: var(--bmp-cat-bg);
+  filter: brightness(1.12);
+  text-decoration: none;
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap.bmp-card-meta > .bmp-pill--words {
+  color: var(--bmp-words-color);
+  background: var(--bmp-words-bg);
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap.bmp-card-meta > .bmp-pill--time {
+  color: var(--bmp-time-color);
+  background: var(--bmp-time-bg);
+}
+
+@media (max-width: 768px) {
+  #recent-posts .recent-post-item {
+    margin-bottom: 26px !important;
+  }
+
+  #recent-posts .recent-post-item .post_cover {
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+  }
+
+  #recent-posts .recent-post-item > .recent-post-info {
+    padding: 12px 2px 0 !important;
+  }
+
+  #recent-posts .recent-post-item > .recent-post-info > .article-title {
+    left: 18px;
+    right: 18px;
+    bottom: calc(100% + 14px);
+    font-size: 1.35rem;
+  }
+
+  #recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap.bmp-card-meta {
+    gap: 7px;
+    font-size: 0.82em;
+  }
+
+  #recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap.bmp-card-meta > .bmp-pill {
+    height: 26px;
+    padding: 0 10px;
+  }
+
+  #recent-posts .recent-post-item > .recent-post-info.no-cover {
+    padding: 20px 18px 16px !important;
+  }
+}
