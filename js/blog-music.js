@@ -18,6 +18,7 @@
   var currentHasArtist = false;
   var resizeObserver = null;
   var expandTimer = null;
+  var collapseTimer = null;
 
   function normalizePath (value) {
     var path = String(value || '').split(/[?#]/)[0];
@@ -105,6 +106,10 @@
     if (!root) return;
     root.hidden = !visible;
     document.body.classList.toggle('has-blog-music', Boolean(visible));
+    if (!visible) {
+      window.clearTimeout(expandTimer);
+      window.clearTimeout(collapseTimer);
+    }
     updateOffset();
     if (visible) window.requestAnimationFrame(updateOffset);
   }
@@ -116,9 +121,19 @@
     window.requestAnimationFrame(updateOffset);
   }
 
+  function scheduleCollapseAfterPlay () {
+    if (!root || root.classList.contains('is-collapsed')) return;
+    window.clearTimeout(collapseTimer);
+    collapseTimer = window.setTimeout(function () {
+      if (!player || player.paused || !root || root.hidden) return;
+      setCollapsed(true);
+    }, 1000);
+  }
+
   function expandWhenPaused () {
     if (!root || root.hidden) return;
     window.clearTimeout(expandTimer);
+    window.clearTimeout(collapseTimer);
     expandTimer = window.setTimeout(function () {
       if (!player || !player.paused || !root || root.hidden) return;
       setCollapsed(false);
@@ -162,7 +177,7 @@
     audio.addEventListener('play', function () {
       window.clearTimeout(expandTimer);
       setHintBlocked(false);
-      setCollapsed(true);
+      scheduleCollapseAfterPlay();
     });
 
     audio.addEventListener('pause', expandWhenPaused);
@@ -203,15 +218,17 @@
     root.className = 'blog-music is-collapsed';
     root.hidden = true;
     root.innerHTML = [
-      '<div class="blog-music__panel">',
-      '  <div class="blog-music__player"></div>',
-      '  <button class="blog-music__collapse" type="button" title="收起播放器" aria-label="收起播放器">',
-      '    <i class="fas fa-chevron-down" aria-hidden="true"></i>',
+      '<div class="blog-music__surface">',
+      '  <div class="blog-music__panel">',
+      '    <div class="blog-music__player"></div>',
+      '    <button class="blog-music__collapse" type="button" title="收起播放器" aria-label="收起播放器">',
+      '      <i class="fas fa-chevron-down" aria-hidden="true"></i>',
+      '    </button>',
+      '  </div>',
+      '  <button class="blog-music__expand" type="button" title="展开播放器" aria-label="展开播放器">',
+      '    <i class="fas fa-music" aria-hidden="true"></i>',
       '  </button>',
       '</div>',
-      '<button class="blog-music__expand" type="button" title="展开播放器" aria-label="展开播放器">',
-      '  <i class="fas fa-music" aria-hidden="true"></i>',
-      '</button>',
       '<span class="blog-music__hint" role="status">自动播放被浏览器拦截，点击播放键播放</span>'
     ].join('');
 
@@ -249,9 +266,13 @@
     player.on('play', function () { setHintBlocked(false); });
 
     root.querySelector('.blog-music__collapse').addEventListener('click', function () {
+      window.clearTimeout(collapseTimer);
+      window.clearTimeout(expandTimer);
       setCollapsed(true);
     });
     root.querySelector('.blog-music__expand').addEventListener('click', function () {
+      window.clearTimeout(collapseTimer);
+      window.clearTimeout(expandTimer);
       setCollapsed(false);
     });
 

@@ -14,12 +14,14 @@
   right: 18px;
   bottom: 18px;
   z-index: 1000;
-  display: flex;
-  justify-content: flex-end;
-  width: auto;
+  display: block;
+  width: min(350px, calc(100vw - 36px));
+  height: 68px;
   max-width: calc(100vw - 36px);
   font-family: inherit;
   color: var(--text-highlight-color);
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: width, height;
 }
 
 [data-theme='light'] #blog-music.blog-music {
@@ -34,20 +36,58 @@
   --bmp-toggle-hover: rgba(0, 0, 0, 0.12);
 }
 
+#blog-music.blog-music.is-collapsed {
+  width: 48px;
+  height: 48px;
+}
+
 #blog-music[hidden] {
   display: none !important;
 }
 
-#blog-music .blog-music__panel {
+/* 容器本身负责从面板形变为圆形，内部内容裁切 */
+#blog-music .blog-music__surface {
   position: relative;
-  width: min(350px, calc(100vw - 36px));
-  overflow: visible;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
   border: 1px solid var(--bmp-panel-border);
   border-radius: 16px;
   background: var(--bmp-panel-bg);
   box-shadow: var(--bmp-panel-shadow);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
+  transition: border-radius 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: border-radius;
+}
+
+#blog-music.is-collapsed .blog-music__surface {
+  border-radius: 999px;
+}
+
+#blog-music .blog-music__panel {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: auto;
+  height: auto;
+  overflow: hidden;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.18s ease, visibility 0s linear 0s;
+}
+
+#blog-music.is-collapsed .blog-music__panel {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, visibility 0s linear 0.18s;
 }
 
 #blog-music .aplayer {
@@ -139,9 +179,8 @@
   padding: 0;
   border: 0;
   color: var(--bmp-control-strong);
-  background: var(--bmp-toggle-bg);
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, visibility 0s linear 0s;
 }
 
 #blog-music .blog-music__collapse {
@@ -152,31 +191,40 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
+  background: var(--bmp-toggle-bg);
   font-size: 10px;
 }
 
-#blog-music .blog-music__collapse:hover,
-#blog-music .blog-music__expand:hover {
+#blog-music .blog-music__collapse:hover {
   background: var(--bmp-toggle-hover);
   color: var(--text-highlight-color);
-  transform: translateY(-1px);
 }
 
 #blog-music .blog-music__expand {
-  display: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: transparent;
   font-size: 18px;
-  box-shadow: var(--bmp-panel-shadow);
-}
-
-#blog-music.is-collapsed .blog-music__panel {
-  display: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, visibility 0s linear 0.18s, background-color 0.2s ease, color 0.2s ease;
 }
 
 #blog-music.is-collapsed .blog-music__expand {
-  display: inline-flex;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.22s ease 0.22s, visibility 0s linear 0s, background-color 0.2s ease, color 0.2s ease;
+}
+
+#blog-music .blog-music__expand:hover {
+  background: var(--bmp-toggle-hover);
+  color: var(--text-highlight-color);
 }
 
 #blog-music .blog-music__hint {
@@ -213,15 +261,26 @@ body.has-blog-music #rightside {
   bottom: var(--blog-music-offset, 120px);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  #blog-music.blog-music,
+  #blog-music .blog-music__surface,
+  #blog-music .blog-music__panel,
+  #blog-music .blog-music__expand {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
 @media (max-width: 768px) {
   #blog-music.blog-music {
     right: 12px;
     bottom: 12px;
+    width: min(340px, calc(100vw - 24px));
     max-width: calc(100vw - 24px);
   }
 
-  #blog-music .blog-music__panel {
-    width: min(340px, calc(100vw - 24px));
+  #blog-music.blog-music.is-collapsed {
+    width: 48px;
   }
 
   #blog-music .blog-music__hint {
